@@ -1,0 +1,30 @@
+{
+  "name": "scriptkitty",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tylerianray/scriptkitty.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/tylerianray/scriptkitty/issues"
+  },
+  "homepage": "https://github.com/tylerianray/scriptkitty#readme",
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "electron": "^42.4.0",
+    "jimp": "^1.6.1",
+    "jquery": "^4.0.0",
+    "keysender": "^2.4.0",
+    "node-screenshots": "^0.2.8"
+  }
+}

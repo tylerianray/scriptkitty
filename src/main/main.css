@@ -1,0 +1,34 @@
+:root {
+  font-family: 'arial';
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: transparent;
+}
+
+#listings>div {
+  display: block;
+  width: 100vw;
+  float: left;
+}
+
+#listings>div:nth-child(2n) {
+  display: block;
+  width: 100vw;
+  float: left;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+#listings>div>h5 {
+  float: left;
+  margin-left: 10px;
+}
+
+#listings>div>button {
+  float: right;
+  margin-right: 10px;
+}

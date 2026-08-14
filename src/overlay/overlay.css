@@ -1,0 +1,23 @@
+* {
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  transform: all ease-in-out 200ms;
+  font-family: 'arial';
+}
+
+ul {
+  margin-top: 100px;
+}
+
+li {
+  margin: 2px;
+}
+
+.pressed {
+  color: green;
+}
+
+.unpressed {
+  color: red;
+}
