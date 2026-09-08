@@ -235,30 +235,38 @@ class HoldScript extends Script {
 
   registerHotkey() {
     if(this.name.length > 0 && this.key.length > 0) {
+      let self = this;
       let action = async function() {
-        if(!this.active) {
-          this.setActive(true);
-        }
-        log(`${this.name} is currently ${this.active?'':'not '}activated`);
-        if(this.run != undefined) {
-          await this.run();
-          if(isButtonPressed('keyboard', this.key)) {
-            action();
-          } else {
-            this.setActive(false);
-            if(this.stop != undefined) {
-              this.stop();
+        try {
+          if(self.run != undefined) {
+            await self.run();
+            if(!self.active) {
+              self.setActive(true);
             }
           }
-        }
-        if(!this.active && this.#wasActive) {
-          if(this.context.stop != undefined) {
-            this.context.stop();
+
+          if(isButtonPressed('keyboard', self.key)) {
+            await action();
+          } else {
+            self.setActive(false);
           }
+
+          if(!self.active && self.#wasActive) {
+            if(self.context.stop != undefined) {
+              self.context.stop();
+            }
+          }
+          self.#wasActive = self.active;
+        } catch(e) {
+          console.error(e);
+          self.setActive(false);
         }
-        this.#wasActive = this.active;
       }
-      globalShortcut.register(this.key, action);
+      globalShortcut.register(this.key, async function() {
+        if(!self.active) {
+          action();
+        }
+      });
     }
   }
 
